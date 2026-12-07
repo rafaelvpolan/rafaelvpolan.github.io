@@ -1,0 +1,194 @@
+/* Immersive reading view. The backdrop still shows the live stage. */
+body:has(.overlay[open]) { overflow: hidden; }
+
+.overlay {
+  --panel-gutter: clamp(20px, 5vw, 88px);
+  --panel-limit: 72rem;
+  --panel-line: #efeaff38;
+  --panel-accent: var(--signal, #c4ff79);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #f7f6fe;
+  text-align: left;
+}
+
+.overlay::backdrop {
+  background: linear-gradient(110deg, #090812ea, #090813b3 45%, #09081299);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: panel-fade-in .4s ease-out both;
+}
+
+.overlay[data-state="closing"]::backdrop { animation: panel-fade-out .28s ease-in both; }
+
+.panel-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: panel-fade-in .35s ease-out both;
+}
+
+.overlay[data-state="closing"] .panel-layout { animation: panel-exit .28s ease-in both; }
+
+.panel-bar {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: min(calc(100% - 2 * var(--panel-gutter)), var(--panel-limit));
+  margin-inline: auto;
+  padding: clamp(12px, 2.5vh, 32px) 0;
+}
+
+.overlay .panel-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f7f6fe;
+  font: 600 .89rem/1.3 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.overlay .panel-action span { color: var(--panel-accent); font-size: 1.15rem; }
+.overlay .panel-action:hover, .overlay .panel-action:focus-visible { color: var(--panel-accent); }
+.overlay[data-current-panel="contact"] .panel-contact { visibility: hidden; }
+
+.panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.panel {
+  display: block;
+  width: min(calc(100% - 2 * var(--panel-gutter)), var(--panel-limit));
+  margin: clamp(26px, 8vh, 96px) auto clamp(52px, 12vh, 144px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.panel h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  color: #faf9ff;
+  font: 700 clamp(2.65rem, 7.4vw, 7rem)/1.04 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -.07em;
+  overflow-wrap: anywhere;
+}
+
+/* The heading receives focus for screen readers when each view opens. */
+.panel h2:focus { outline: 0; }
+
+.panel h2::after {
+  content: '';
+  display: block;
+  width: clamp(28px, 4vw, 62px);
+  height: 4px;
+  margin-top: clamp(15px, 2.2vh, 28px);
+  background: var(--panel-accent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--panel-accent) 45%, transparent);
+  transform: skewX(-34deg);
+  transform-origin: left center;
+}
+
+.panel-content { margin-top: clamp(24px, 5vh, 64px); }
+.panel-content p { margin: 0; color: #dad8e5; font-size: 1rem; line-height: 1.65; }
+.panel-content > p { max-width: 54ch; font-size: clamp(1.12rem, 2.1vw, 1.55rem); }
+.panel-content > p + p { margin-top: 1.3em; }
+.panel-content > .objective { max-width: 27ch; color: #fcfaff; font-size: clamp(1.6rem, 3.9vw, 3.3rem); line-height: 1.15; letter-spacing: -.04em; }
+.panel-content .cards { display: grid; column-gap: clamp(24px, 4vw, 64px); }
+.panel-content .card { padding: clamp(18px, 2.5vh, 32px) 0; border: 0; border-top: 1px solid var(--panel-line); }
+.panel-content .card h3 { margin: 0 0 .5em; font: 600 clamp(1.35rem, 2.4vw, 2rem)/1.14 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.035em; }
+.panel-content .card .date, .channel-name, .secondary-channels a > span {
+  display: block;
+  margin: 0 0 .7rem;
+  color: var(--panel-accent);
+  font: 600 .78rem/1.5 ui-monospace, monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.panel-content .card a { display: inline-block; padding-block: .8rem; color: var(--panel-accent); }
+.contact-channels { display: grid; gap: clamp(26px, 5vw, 72px); align-items: start; }
+.whatsapp-channel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: clamp(24px, 3.7vw, 52px);
+  background: #c4ff79;
+  color: #151d11;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  transition: background .2s, transform .25s;
+}
+
+.whatsapp-channel .channel-name { margin: 0; color: #344624; }
+.whatsapp-channel strong { font: 700 clamp(1.85rem, 3.8vw, 3.5rem)/1.08 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.055em; }
+.whatsapp-channel .channel-number { margin-top: clamp(8px, 2vh, 20px); }
+.whatsapp-channel .channel-arrow { position: absolute; right: 6%; top: 8%; font-size: clamp(1.6rem, 3vw, 3rem); line-height: 1; }
+.whatsapp-channel:hover, .whatsapp-channel:focus-visible { background: #ddffb4; transform: translateY(-3px); }
+.whatsapp-channel:focus-visible { outline: 4px solid #222; outline-offset: -8px; }
+
+.secondary-channels { display: grid; }
+.secondary-channels a {
+  position: relative;
+  min-width: 0;
+  padding: .85rem 2.3rem .85rem 0;
+  border-top: 1px solid var(--panel-line);
+  color: #fff;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.secondary-channels a > span { margin: 0 0 .2rem; }
+.secondary-channels i { position: absolute; right: .35rem; top: 50%; color: var(--panel-accent); font-style: normal; }
+.secondary-channels a:hover, .secondary-channels a:focus-visible { text-decoration: underline; }
+
+@media (min-width: 720px) {
+  .overlay[data-current-panel="experience"] .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overlay[data-current-panel="portfolio"] .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-channels { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[open] .panel-title-in, .overlay[open] .panel-content-in {
+    animation: panel-entry .48s cubic-bezier(.18,.76,.25,1) both;
+  }
+  .overlay[open] .panel-content-in { animation-delay: .055s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay *, .overlay::backdrop { animation: none !important; transition: none !important; }
+}
+
+@keyframes panel-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes panel-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes panel-entry {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes panel-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-14px); }
+}

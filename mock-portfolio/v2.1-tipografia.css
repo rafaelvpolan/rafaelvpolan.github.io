@@ -1,0 +1,190 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fontes-v21/barlow-condensed-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('fontes-v21/barlow-condensed-semibold-italic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('fontes-v21/space-mono-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('fontes-v21/space-mono-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('fontes-v21/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 500 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sliced AB';
+  src: url('fontes-v21/sliced-ab.otf') format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Xirod';
+  src: url('fontes-v21/xirod.otf') format('opentype');
+  font-display: swap;
+}
+
+[data-fonte="barlow"] {
+  --display-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --name-tracking: .016em;
+  --name-case: uppercase;
+  --heading-tracking: -.012em;
+  --heading-weight: 700;
+  --em-weight: 600;
+  --em-style: italic;
+}
+[data-fonte="mono"] {
+  --display-family: 'Space Mono', ui-monospace, monospace;
+  --name-tracking: -.055em;
+  --name-line-height: 1.22;
+  --heading-tracking: -.05em;
+  --heading-weight: 400;
+  --em-weight: 700;
+}
+[data-fonte="bricolage"] {
+  --display-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  --name-weight: 800;
+  --name-tracking: -.025em;
+  --heading-tracking: var(--name-tracking);
+  --heading-weight: var(--name-weight);
+  --em-weight: var(--name-weight);
+}
+:is([data-fonte="sliced-ab"], [data-fonte="xirod"], [data-fonte="mechaside"]) {
+  --name-weight: 400;
+  --name-case: uppercase;
+  --name-tracking: 0em;
+  --heading-tracking: 0em;
+  --heading-weight: 400;
+  --em-weight: 400;
+}
+[data-fonte="sliced-ab"] { --display-family: 'Sliced AB', sans-serif; }
+[data-fonte="xirod"] { --display-family: 'Xirod', sans-serif; }
+[data-fonte="mechaside"] { --display-family: system-ui, sans-serif; }
+[data-fonte="xirod"] .identity h1 { font-size: clamp(1.85rem, 3.55vw, 3rem); }
+[data-fonte="xirod"] .bio h2 { font-size: clamp(1.1rem, 2.6vw, 2rem); }
+[data-fonte="xirod"] .type-name { font-size: clamp(.95rem, 8.1cqi, 2.4rem); }
+[data-fonte="xirod"] .type-heading { font-size: clamp(.9rem, 7cqi, 2.05rem); }
+@media (min-width: 541px) and (max-width: 760px) {
+  [data-fonte="xirod"] .identity h1 { font-size: clamp(1.375rem, 4vw, 1.95rem); }
+}
+@media (max-width: 540px) {
+  [data-fonte="xirod"] .identity h1 { font-size: clamp(1.32rem, 7.35vw, 2.45rem); }
+  [data-fonte="xirod"] .bio h2 { font-size: clamp(1.15rem, 6.4vw, 1.8rem); }
+}
+:is([data-fonte="sliced-ab"], [data-fonte="xirod"], [data-fonte="mechaside"]) :is(.bio h2, .type-heading) { text-transform: uppercase; }
+:is([data-fonte="sliced-ab"], [data-fonte="xirod"], [data-fonte="mechaside"]) :is(.bio h2, .type-heading) em { display: block; }
+
+/* The finished Mechaside wordmarks share one cap height and keep the heading text in the DOM. */
+[data-word="rafael"] { --art: url('fontes-v21/mechaside-rafael.svg'); --word-width: 3904; }
+[data-word="polan"] { --art: url('fontes-v21/mechaside-polan.svg'); --word-width: 3245; }
+[data-word="a"] { --art: url('fontes-v21/mechaside-a.svg'); --word-width: 606; }
+[data-word="complexidade"] { --art: url('fontes-v21/mechaside-complexidade.svg'); --word-width: 7865; }
+[data-word="fica"] { --art: url('fontes-v21/mechaside-fica.svg'); --word-width: 2585; }
+[data-word="do"] { --art: url('fontes-v21/mechaside-do.svg'); --word-width: 1266; }
+[data-word="meu"] { --art: url('fontes-v21/mechaside-meu.svg'); --word-width: 1926; }
+[data-word="lado"] { --art: url('fontes-v21/mechaside-lado.svg'); --word-width: 2585; }
+[data-word="da"] { --art: url('fontes-v21/mechaside-da.svg'); --word-width: 1265; }
+[data-word="tela"] { --art: url('fontes-v21/mechaside-tela.svg'); --word-width: 2762; }
+@supports (mask-image: url('')) {
+  [data-fonte="mechaside"] [data-word] {
+    display: inline-block;
+    height: .74em;
+    width: calc(.74em * var(--word-width) / 788);
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: currentColor;
+    mask: var(--art) center / 100% 100% no-repeat;
+  }
+}
+
+[data-fonte] :is(.identity h1, .type-name, .bio h2, .type-heading) {
+  font-family: var(--display-family);
+  font-synthesis: none;
+}
+[data-fonte] :is(.identity h1, .type-name) {
+  font-weight: var(--name-weight, 700);
+  letter-spacing: var(--name-tracking);
+  line-height: var(--name-line-height, 1.04);
+  word-spacing: normal;
+  text-transform: var(--name-case, none);
+}
+[data-fonte] :is(.bio h2, .type-heading) {
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+[data-fonte] :is(.bio h2, .type-heading) em {
+  font-weight: var(--em-weight);
+  font-style: var(--em-style, normal);
+}
+
+[data-fonte="mono"] :is(.bio h2, .type-heading) {
+  font-size: clamp(1.125rem, 8.6cqi, 3rem);
+  line-height: 1.23;
+}
+[data-fonte="mono"] :is(.bio h2, .type-heading) em {
+  display: block;
+  color: var(--accent);
+}
+
+[data-fonte="bricolage"] .display-word {
+  display: inline-block;
+  padding-inline-end: .06em;
+  text-transform: uppercase;
+  transform: skewX(-6deg);
+  text-shadow: .035em .035em 0 #856cb6;
+  mask-image: linear-gradient(116deg, #000 calc(49% - .018em), transparent calc(49% - .018em) calc(49% + .018em), #000 calc(49% + .018em));
+}
+[data-fonte="bricolage"] :is(.bio h2, .type-heading) em {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  position: relative;
+  padding-bottom: .2em;
+}
+[data-fonte="bricolage"] :is(.bio h2, .type-heading) em::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 .04em;
+  height: .14em;
+  background: linear-gradient(to right, #9684dc 84%, transparent 84% 88%, var(--accent) 88%);
+  clip-path: polygon(0 72%, 67% 72%, 71% 0, 100% 0, 100% 30%, 71.5% 30%, 67.5% 100%, 0 100%);
+}
+@media (min-width: 541px) and (max-width: 760px) {
+  [data-fonte="bricolage"] .bio h2 { font-size: 4vw; }
+}
+@media (forced-colors: active) {
+  [data-fonte="mechaside"] [data-word] {
+    display: inline;
+    background: none;
+    mask: none;
+  }
+  [data-fonte="bricolage"] .display-word { mask-image: none; text-shadow: none; }
+  [data-fonte="bricolage"] :is(.bio h2, .type-heading) em::after { display: none; }
+}
+
+.type-compare {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.type-compare:hover, .type-compare:focus-visible { color: var(--accent); }

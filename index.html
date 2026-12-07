@@ -1,587 +1,271 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-fonte="valve" data-amostra="arte">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Currículo - Rafael Polan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=National+Park:wght@200..800&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mansalva&family=Paytone+One&display=swap" rel="stylesheet">
-<style>
-  /* Reset */
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Lato", sans-serif;
-    font-optical-sizing: auto;
-    font-style: normal;
-  }
-
-  body {
-    background: #f4f7f9;
-    position:relative;
-    color: #2d2d2d;
-    .bg-page{
-      position: fixed;
-      top:0px;
-      left: 0px;
-      /* background-image: url("./Shooting Stars.svg"); */
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090912">
+  <meta name="description" content="Rafael Polan, desenvolvedor full stack sênior e engenheiro de IA.">
+  <title>Rafael Polan · Desenvolvimento full stack e engenharia de IA</title>
+  <link rel="canonical" href="https://rafaelvpolan.github.io/">
+  <script>
+    const fonte = new URLSearchParams(location.search).get('fonte');
+    const selecionadas = ['type-light-sans', 'g-ganti-tahun', 'glitch-3', 'stereohead', 'valve'];
+    const modelo = document.documentElement.dataset;
+    if (selecionadas.includes(fonte)) {
+      modelo.fonte = fonte;
+      modelo.amostra = fonte === 'type-light-sans' ? 'fonte' : 'arte';
+    } else if (['barlow', 'mono', 'bricolage', 'mechaside', 'sliced-ab', 'xirod'].includes(fonte)) {
+      modelo.fonte = fonte;
+      delete modelo.amostra;
     }
-
-  }
-
-  .container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 20px;
-  }
-
-  header {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-
-  header h1 {
-    font-size: 3rem;
-    color: #8c93f2;;
-    margin-bottom: 5px;
-    font-family: "Paytone One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-
-
-  }
-
-  header p {
-    font-size: 1.2rem;
-    color: #e0e0e0;;
-  }
-
-  h2 {
-    color: #ffffff;
-    
-    margin-bottom: 5px;
-    display: inline-block;
-    
-    
-         font-family: "Mansalva", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-    font-size: 2em;
-  z-index: 2;
-  
-  
-  }
-  .font-paytone{
-    font-family: "Paytone One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-  }
-
-  section {
-    margin-bottom: 40px;
-  }
-
-  a:link{
-    color:#5bfffc!important;
-  }
-  a:visited{
-    color:hsl(266, 100%, 78%)!important;
-  }
-
-  /* Skills cards */
-  .skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-  }
-
-  .skill-card {
-    background: linear-gradient(135deg, #ffffff, #e0f0ff);
-    border-radius: 5px;
-    padding: 20px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    opacity: 0;
-   
-
-  }
-
-  .skill-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-  }
-
-  .skill-name {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-bottom: 10px;
-    font-family: "Paytone One", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-  }
-
-  .skill-level {
-    height: 12px;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 1px solid white;
-    padding: 2px;
-  }
-
-  .skill-level-bar {
-    height: 100%;
-    border-radius: 6px;
-    width: 0;
-    animation: fillSkill 1.3s forwards;
-    transition: all 1.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-   backdrop-filter: blur(5px); /* desfoca o fundo atrás do card */
-  -webkit-backdrop-filter: blur(10px); /* para Safari */
-
-  }
-
-  /* Níveis com cores diferentes */
-  .basico { background: linear-gradient(#d6fb05,#fbbc05); animation-delay: 1.5s; }
-  .intermediario { background: linear-gradient(#4bd24f,#34a853); animation-delay: 1.6s; }
-  .avancado { background: linear-gradient(#2cb1f9,#1a73e8); animation-delay: 1.7s; }
-
-  @keyframes fillSkill {
-    to { width: var(--skill-width); }
-  }
-
-  .qr-code{
-    margin-left:auto; background:white; border-radius:5px; padding:5px;
-  }
-
-
-  /* Responsividade */
-  @media(max-width: 600px) {
-    header h1 { font-size: 2rem; }
-    .skill-card { padding: 15px; }
-    header p { font-size: .8rem; }
-    .qr-code{ margin:20px auto 0 auto;  }
-    h2{
-      font-size: 1.5rem;
-    }
-  }
-  section.card{
-    padding: 2em;
-    border-radius: 5px;
-    line-height: 25px;
-  }
-
-  .glass-card {
-    background: rgba(255, 255, 255, 0.2); /* cor branca semi-transparente */
-    color: white;
-    backdrop-filter: blur(5px); /* desfoca o fundo atrás do card */
-    -webkit-backdrop-filter: blur(10px); /* para Safari */
-    border: 1px solid rgba(255, 255, 255, 0.3); /* borda leve para dar profundidade */
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-
-
-
-  a-hole {
-  position: absolute;
-  top: 0;
-  left: 0;
-
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
-
-  &:before {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 2;
-
-    display: block;
-    width: 150%;
-    height: 140%;
-
-    background: radial-gradient(ellipse at 50% 55%, transparent 10%, rgb(0, 0, 0) 50%);
-    transform: translate3d(-50%, -50%, 0);
-
-    content: "";
-  }
-
-  &:after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 5;
-
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    background: radial-gradient(
-      ellipse at 50% 75%,
-      #4023d3 20%,
-      transparent 75%
-    );
-    mix-blend-mode: overlay;
-    transform: translate3d(-50%, -50%, 0);
-
-    content: "";
-  }
-
-  @keyframes aura-glow {
-    0% {
-      background-position: 0 100%;
-    }
-    100% {
-      background-position: 0 300%;
-    }
-  }
-
-  .aura {
-    position: absolute;
-    top: -71.5%;
-    left: 50%;
-    z-index: 3;
-
-    width: 30%;
-    height: 140%;
-
-    background: linear-gradient(
-        20deg,
-        #00f8f1,
-        #ffbd1e20 16.5%,
-        #fe848f 33%,
-        #ad242f20 49.5%,
-        #00f8f1 66%,
-        #00f8f160 85.5%,
-        #ffbd1e 100%
-      )
-      0 100% / 100% 200%;
-    border-radius: 0 0 100% 100%;
-    filter: blur(50px);
-    mix-blend-mode: plus-lighter;
-    opacity: 0.75;
-    transform: translate3d(-50%, 0, 0);
-
-    animation: aura-glow 5s infinite linear;
-  }
-
-  .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 10;
-
-    width: 100%;
-    height: 100%;
-
-    background: repeating-linear-gradient(
-      transparent,
-      transparent 1px,
-      white 1px,
-      white 2px
-    );
-    mix-blend-mode: overlay;
-    opacity: 0.5;
-  }
-
-  canvas {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-  }
-}
-
-
-section.strong{
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  span{
-    display: inline;
-    padding: 2px 7px;
-    font-size: 10pt;
-    border-radius: 5px;
-    border: 2px solid rgb(241, 241, 241);
-    
-  }
-}
-section.sobre {
-  
-  p {
-    display: block;
-    flex-direction: column;    
-    text-align: justify;
-    border-bottom: 1px dotted rgb(177, 177, 177);
-    margin-bottom: 15px;
-    &:last-child{
-       margin-bottom:0px;
-    }
-  }
-}
-
-</style>
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mock-portfolio/v2.1.css">
+  <link rel="stylesheet" href="mock-portfolio/v2.1-panel.css">
+  <link rel="stylesheet" href="mock-portfolio/v2.1-effects.css">
+  <link rel="stylesheet" href="mock-portfolio/v2.1-tipografia.css">
+  <link rel="stylesheet" href="mock-portfolio/v2.1-fontes-selecionadas.css">
+  <script defer src="mock-portfolio/v2.1.js"></script>
+  <script defer src="mock-portfolio/v2.1-panel.js"></script>
+  <script defer src="mock-portfolio/v2.1-effects.js"></script>
 </head>
-<body>
-<div class="bg-page">
-  <a-hole>
-  <canvas class="js-canvas"></canvas>
-  <div class="aura"></div>
-  <div class="overlay"></div>
-</a-hole><!-- .a-hole -->
-</div>
-<div class="container">
-  <header>
-    <h1>Rafael Vergo Polan</h1>
-    <p>Desenvolvedor Web Sênior | Full Stack | UX/UI</p>
+<body id="inicio">
+  <header class="top">
+    <div class="top-inner">
+      <div class="identity">
+        <h1 id="name"><a href="#inicio"><span class="display-word" data-word="rafael">Rafael</span> <span class="display-word surname" data-word="polan">Polan</span></a></h1>
+        <p>Desenvolvedor full stack sênior <span class="role-ai"><span class="separator">/</span> Engenheiro de IA</span></p>
+      </div>
+      <div class="top-actions">
+        <a class="github-link" href="https://github.com/rafaelvpolan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="cv" href="mock-portfolio/curriculo-rafael-polan.pdf" download>Currículo <span aria-hidden="true">↓</span></a>
+        <button type="button" class="contact-trigger" data-panel="contact" data-title="Contatos" data-color="#bbff81" aria-haspopup="dialog">Contatos <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
   </header>
 
-  <section class="sobre">
-    <h2>Sobre</h2>
-    <section data-aos="zoom-in-up" class="card glass-card" >
-
-      <p style="text-align: justify;"><b>Desenvolvedor Full Stack Sênior</b> com mais de <b>10 anos</b> de experiência em criação de sistemas escaláveis e bem estruturados. </p>
-      <p style="text-align: justify;">Apaixonado por tecnologia e inovação busco oportunidades para aplicar minha experiência em projetos desafiadores, contribuindo com soluções eficientes e inovadoras. </p>
-      <p style="text-align: justify;">Pronto para integrar equipes que valorizem qualidade e evolução constante. </p>
-
+  <main>
+    <section class="profile" aria-labelledby="name">
+      <div class="stage">
+        <div class="field-grid" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="scope" aria-hidden="true"><i></i></div>
+        <svg class="connections" aria-hidden="true"></svg>
+        <div class="portrait">
+          <img class="portrait-photo" src="mock-portfolio/rafael-sem-fundo.png" alt="Retrato de Rafael Polan" fetchpriority="high">
+        </div>
+        <nav class="stage-menu" aria-label="Explore o portfólio">
+          <button type="button" data-panel="experience" data-title="Experiência" data-color="#73edff" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12c6 3 12 3 18 0M12 12v3"/></svg>
+            Experiência <span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" data-panel="portfolio" data-title="Portfólio" data-color="#ffbc85" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+            Portfólio <span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" data-panel="objective" data-title="Objetivo" data-color="#f5b5ff" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 8-8m-1 1V3m0 3h3"/></svg>
+            Objetivo <span aria-hidden="true">↗</span>
+          </button>
+          <button type="button" data-panel="contact" data-title="Contatos" data-color="#bbff81" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-8 8 9 9 0 0 1-4-1l-5 2 1.5-5A8 8 0 1 1 20 12Z"/><path d="M8 11h7m-7 3h4"/></svg>
+            Contatos <span aria-hidden="true">↗</span>
+          </button>
+        </nav>
+        <ul class="technologies" aria-label="Tecnologias e ferramentas de IA">
+          <li><button type="button" data-panel="react" data-title="React" data-color="#6fe4ff" aria-label="React" aria-haspopup="dialog"><img src="mock-portfolio/logos-v21/react.svg" alt=""></button></li>
+          <li><button type="button" data-panel="claude" data-title="Claude" data-color="#ffa686" aria-label="Claude" aria-haspopup="dialog"><img src="mock-portfolio/logos-v21/claude.svg" alt=""></button></li>
+          <li><button type="button" data-panel="node" data-title="Node.js" data-color="#a9ff89" aria-label="Node.js" aria-haspopup="dialog"><img src="mock-portfolio/logos-v21/nodejs.svg" alt=""></button></li>
+          <li><button type="button" data-panel="gemini" data-title="Gemini" data-color="#a99aff" aria-label="Gemini" aria-haspopup="dialog"><img src="mock-portfolio/logos-v21/gemini.svg" alt=""></button></li>
+        </ul>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <svg class="marquee-defs" width="0" height="0" focusable="false">
+          <defs>
+            <symbol id="marquee-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5"/></symbol>
+            <symbol id="marquee-layers" viewBox="0 0 24 24"><path d="m3 12 9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+            <symbol id="marquee-network" viewBox="0 0 24 24"><path d="m5 6 7 6 6-8m-6 8 7 6m-7-6-8 7"/><circle cx="5" cy="6" r="1.6"/><circle cx="18" cy="4" r="1.6"/><circle cx="19" cy="18" r="1.6"/><circle cx="4" cy="19" r="1.6"/><circle cx="12" cy="12" r="2"/></symbol>
+            <symbol id="marquee-product" viewBox="0 0 24 24"><path d="M10 19H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v5M3 8h17"/></symbol>
+          </defs>
+        </svg>
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-code"/><path class="code-slash" d="m14 4-4 16"/></svg>Desenvolvimento full stack</span>
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-layers"/><path class="layer-top" d="m3 8 9-5 9 5-9 5Z"/></svg>Arquitetura de software</span>
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-network"/><circle class="node-signal" cx="12" cy="12" r="2.6"/></svg>Engenharia de IA</span>
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-product"/><path class="product-cursor" d="m11 10 10 6-5 1-2 5Z"/></svg>Produtos digitais</span>
+          </div>
+          <div class="marquee-group">
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-code"/><path class="code-slash" d="m14 4-4 16"/></svg>Desenvolvimento full stack</span>
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-layers"/><path class="layer-top" d="m3 8 9-5 9 5-9 5Z"/></svg>Arquitetura de software</span>
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-network"/><circle class="node-signal" cx="12" cy="12" r="2.6"/></svg>Engenharia de IA</span>
+            <span><svg viewBox="0 0 24 24"><use href="#marquee-product"/><path class="product-cursor" d="m11 10 10 6-5 1-2 5Z"/></svg>Produtos digitais</span>
+          </div>
+        </div>
+      </div>
+      <div class="bio" id="apresentacao">
+        <div class="bio-title">
+          <h2><span class="type-lead"><span class="display-word" data-word="a">A</span> <span class="display-word" data-word="complexidade">complexidade</span> <span class="display-word" data-word="fica">fica</span></span> <em><span class="type-emphasis"><span class="display-word" data-word="do">do</span> <span class="display-word" data-word="meu">meu</span> <span class="display-word" data-word="lado">lado</span> <span class="display-word" data-word="da">da</span> <span class="display-word" data-word="tela">tela.</span></span></em></h2>
+        </div>
+        <div class="bio-copy">
+          <p>Código é só o começo. O que me move é criar soluções que conectam boas ideias a resultados reais.</p>
+          <p>Sou desenvolvedor full stack sênior com mais de 10 anos de experiência, atuando na construção de sistemas web, arquitetura de software e evolução de produtos digitais. Gosto de unir visão técnica, colaboração e atenção à experiência de quem usa.</p>
+        </div>
+      </div>
     </section>
-  </section>
-  <section>
-    <h2>Pontos fortes</h2>
-    <section data-aos="zoom-in-up" class="card glass-card strong font-paytone">
-    
-    <span data-aos="zoom-in-left" class="font-paytone">Identifica a origem e resolve problemas complexos</span> 
-    <span data-aos="zoom-in-left" class="font-paytone">Pensa no sistema como um negócio.</span>  
-    <span data-aos="zoom-in-left" class="font-paytone">Desenvolve arquitetura de maneiras dinamicas, customizaveis e adaptaveis.</span>  
-    <span data-aos="zoom-in-left" class="font-paytone">Qualidade de design </span> 
-    <span data-aos="zoom-in-left" class="font-paytone">Preza pela “Experiência do usuário” UX</span>  
-    <span data-aos="zoom-in-left" class="font-paytone">Utiliza recentes práticas de toda a cadeia de desenvolvimento</span>  
-    
-    </section>
-  </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-actions" aria-label="Links do rodapé">
+      <a class="github-link" href="https://github.com/rafaelvpolan" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="cv" href="mock-portfolio/curriculo-rafael-polan.pdf" download>Currículo <span aria-hidden="true">↓</span></a>
+      <button type="button" class="contact-trigger" data-panel="contact" data-title="Contatos" data-color="#bbff81" aria-haspopup="dialog">Contatos <span aria-hidden="true">↗</span></button>
+    </nav>
+  </footer>
+  <canvas class="pointer-trail" aria-hidden="true"></canvas>
 
-  <section>
-    <h2>Front-end</h2>
-    <div class="skills">
-      <div data-aos="zoom-in-up" class="skill-card glass-card ">
-        <div class="skill-name">HTML</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
+  <dialog class="overlay" aria-labelledby="panel-title">
+    <div class="panel-layout">
+      <header class="panel-bar">
+        <button class="panel-action close" type="button"><span aria-hidden="true">←</span> Fechar</button>
+        <button class="panel-action panel-contact" type="button" data-panel="contact" data-color="#bbff81">Contatos <span aria-hidden="true">↗</span></button>
+      </header>
+      <div class="panel-scroll">
+        <article class="panel">
+          <h2 id="panel-title" tabindex="-1" autofocus></h2>
+          <div class="panel-content"></div>
+        </article>
       </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">CSS/SCSS</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">JavaScript</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">TypeScript</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Vue.js</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Nuxt.js</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Pinia/Vuex</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">I18n</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Angular 1</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">UX</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Cordova</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Ionic 1</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Quasar</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">SEO</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Jest/Vitest</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Playwright</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-
     </div>
-  </section>
-  <section>
-    <h2>Back-end</h2>
-    <div class="skills">
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">NodeJS</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
+  </dialog>
+
+  <template id="contact" data-title="Contatos">
+    <div class="contact-channels">
+      <a class="whatsapp-channel" href="https://wa.me/5541992088769" target="_blank" rel="noopener noreferrer">
+        <span class="channel-name">Iniciar conversa</span>
+        <strong>WhatsApp</strong>
+        <span class="channel-number">+55 (41) 99208-8769</span>
+        <span class="channel-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="secondary-channels">
+        <a href="mailto:rafaelvpolan@gmail.com"><span>E-mail</span>rafaelvpolan@gmail.com <i aria-hidden="true">↗</i></a>
+        <a href="https://www.linkedin.com/in/rafaelvpolan" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>Rafael Polan <i aria-hidden="true">↗</i></a>
+        <a href="https://github.com/rafaelvpolan" target="_blank" rel="noopener noreferrer"><span>GitHub</span>@rafaelvpolan <i aria-hidden="true">↗</i></a>
       </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Nuxt/Server</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">PHP</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Zend Framework 1</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Nuxt/Server</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">API REST</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">API TRPC</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">WebSocket</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">SSE</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Docker</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Docker swarm</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Docker Compose</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">CI/CD</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Jobs</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Redis</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">ElasticSearch</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">MySql</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">MongoDB</div>
-        <div class="skill-level"><div class="skill-level-bar avancado" style="--skill-width:100%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">LDAP</div>
-        <div class="skill-level"><div class="skill-level-bar basico" style="--skill-width:40%"></div></div>
-      </div>  
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name">Jest</div>
-        <div class="skill-level"><div class="skill-level-bar intermediario" style="--skill-width:70%"></div></div>
-      </div>  
     </div>
-  </section>
-  <section>
-    <h2 style="margin-bottom: 15px;">Design Grafico / Multimídia</h2>
-    <div class="skills">
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name"><img src="./logos/Adobe_Photoshop_CC_icon.svg" alt="" width="50px" /></div>        
-        <div>Photoshop</div>        
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name"><img src="./logos/Adobe_Illustrator_CC_icon.svg" alt="" width="50px" /></div>        
-        <div>Illustrator</div>        
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name"><img src="./logos/Adobe_Premiere_Pro_CC_icon.svg" alt="" width="50px" /></div>        
-        <div>Premiere</div>        
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name"><img src="./logos/Adobe_After_Effects_CC_icon.svg" alt="" width="50px" /></div>        
-        <div>After Effects</div>        
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name"><img src="./logos/corel.png" alt="" width="50px" /></div>        
-        <div>Corel Draw</div>        
-      </div>
-      <div data-aos="zoom-in-up" class="skill-card glass-card">
-        <div class="skill-name"><img src="./logos/Inkscape_logo_2.svg" alt="" width="50px" /></div>        
-        <div>Inkscape</div>        
-      </div>
+  </template>
 
+  <template id="node" data-title="Node.js">
+    <p>Na Podium Educação, migrei sistemas legados em PHP para Node.js. Na EuNaRede, usei Node.js em soluções de segurança e monitoramento.</p>
+  </template>
+  <template id="react" data-title="React">
+    <p>Usei React na Podium Educação, no trabalho de desenvolvimento e evolução de sistemas de gamificação.</p>
+  </template>
+  <template id="php" data-logo="php" data-color="#baafff" data-title="PHP">
+    <p>Desenvolvi sites e sistemas de gestão em PHP na Unipública / Pontual. Na Podium Educação, trabalhei na reestruturação de sistemas legados em PHP.</p>
+  </template>
+  <template id="vue" data-logo="vue" data-color="#6dffc2" data-title="Vue.js">
+    <p>Usei Vue.js na EuNaRede em soluções de segurança e monitoramento com SIEM, Elasticsearch e Node.js.</p>
+  </template>
+
+  <template id="codex" data-title="Codex" data-logo="codex" data-color="#87d9ff">
+    <p>Codex faz parte das minhas ferramentas de desenvolvimento assistido por IA. Um agente de código trabalha com os arquivos do projeto e pode verificar as alterações executando testes.</p>
+  </template>
+  <template id="docker" data-title="Docker" data-logo="docker" data-color="#64cbff">
+    <p>Docker faz parte da minha stack de infraestrutura, ao lado de Compose e Swarm. Contêineres permitem levar a aplicação e suas dependências do desenvolvimento à implantação.</p>
+  </template>
+  <template id="kimi" data-title="Kimi" data-logo="kimi" data-color="#a7bbff">
+    <p>Kimi integra minha seleção de ferramentas de IA. Meu trabalho nessa área inclui orquestração de modelos, agentes e ferramentas em projetos como o HII.</p>
+  </template>
+  <template id="javascript" data-title="JavaScript" data-logo="javascript" data-color="#ffe66a">
+    <p>JavaScript conecta as duas pontas da minha stack web, das interfaces com Vue e React às APIs e integrações com Node.js.</p>
+  </template>
+  <template id="typescript" data-title="TypeScript" data-logo="typescript" data-color="#85bfff">
+    <p>TypeScript faz parte da minha stack full stack. Os tipos ajudam a explicitar o que uma interface espera receber de uma API e a identificar incompatibilidades durante o desenvolvimento.</p>
+  </template>
+  <template id="postgresql" data-title="PostgreSQL" data-logo="postgresql" data-color="#9bccff">
+    <p>PostgreSQL está entre os bancos relacionais da minha stack de dados. É uma ferramenta para modelar relações entre entidades, consultar registros e manter transações consistentes.</p>
+  </template>
+  <template id="claude" data-title="Claude">
+    <p>Claude integra minhas ferramentas de trabalho com inteligência artificial. Em engenharia de IA, meu foco inclui fluxos de revisão e refinamento de código.</p>
+  </template>
+  <template id="gemini" data-title="Gemini">
+    <p>Gemini faz parte das ferramentas de IA que utilizo. No meu trabalho com sistemas multiagentes, exploro como modelos e ferramentas podem colaborar em um mesmo fluxo.</p>
+  </template>
+
+  <template id="objective" data-title="Objetivo">
+    <p class="objective">Transformar desafios complexos em produtos digitais escaláveis, intuitivos e preparados para evoluir.</p>
+    <p>Quero conectar arquitetura de software, engenharia de IA e experiência de uso para construir soluções que gerem resultados reais.</p>
+  </template>
+
+  <template id="experience" data-title="Experiência">
+    <div class="cards">
+      <article class="card">
+        <p class="date">ABR 2026 - DEZ 2026</p>
+        <h3>Podium Educação</h3>
+        <p>Desenvolvimento e evolução de sistemas de gamificação para engajamento e retenção. Migração e reestruturação de sistemas legados em PHP para Node.js, modernizando arquitetura, manutenção e desempenho.</p>
+      </article>
+      <article class="card">
+        <p class="date">2022 — 2025</p>
+        <h3>DirectCall</h3>
+        <p>Desenvolvimento de sites e plataforma omnichannel em tempo real com WhatsApp, PWA, WebSocket e testes E2E. Implementação de click-to-call, filas configuráveis, cadenciamento, sessões e pool, além de webdesign e evolução de sistemas legados.</p>
+      </article>
+      <article class="card">
+        <p class="date">2021 — 2022</p>
+        <h3>BindFlow</h3>
+        <p>Desenvolvimento de e-commerce para farmácias, com integração de Pix e gestão de cupons no painel administrativo.</p>
+      </article>
+      <article class="card">
+        <p class="date">2020 — 2021<br>2014 — 2018</p>
+        <h3>SoftMarketing</h3>
+        <p>Projetos de CRM e intranet, aplicativo Metrocard e sistemas para ponto, monitoramento de chamadas e click-to-call.</p>
+      </article>
+      <article class="card">
+        <p class="date">2020 — 2021</p>
+        <h3>EuNaRede</h3>
+        <p>Atuação em soluções de segurança e monitoramento com SIEM, Elasticsearch, Node.js e Vue.js.</p>
+      </article>
+      <article class="card">
+        <p class="date">2018 — 2020<br>2012 — 2014</p>
+        <h3>Profissional autônomo</h3>
+        <p>Desenvolvimento de sistemas, sites e interfaces, manutenção de sistemas legados, design gráfico e consultoria para projetos digitais.</p>
+      </article>
+      <article class="card">
+        <p class="date">2011 — 2012</p>
+        <h3>Unipública / Pontual</h3>
+        <p>Desenvolvimento de sites e sistemas de gestão utilizando PHP, HTML e CSS, além de peças gráficas e e-mail marketing.</p>
+      </article>
     </div>
-  </section>
+  </template>
 
-  <section >
-    <h2>Contato</h2>
-    <section data-aos="zoom-in-up" class="card glass-card" style="display: flex; flex-wrap: wrap; flex-direction: row;">
-      <div>
-        <p><span class="font-paytone">WhatSapp:</span>  <a href="https://wa.me/5541992088769" target="_blank"> (41) 99208-8769</a></p>
-        <p><span class="font-paytone">LinkedIn:</span> <a href="https://linkedin.com/in/rafaelvpolan"> https://linkedin.com/in/rafaelvpolan </a></p>
-        <p><span class="font-paytone">GitHub:</span> <a href="https://github.com/rafaelvpolan">https://github.com/rafaelvpolan</a></p>
-        <p><span class="font-paytone">Email:</span> <a href="mailTo:rafaelvpolan@gmail.com" target="_blank"> rafaelvpolan@gmail.com</a></p>
-      </div>
-
-    <div class="qr-code">
-      <img src="whats-qr-code.png" width="100px" alt="">
+  <template id="portfolio" data-title="Portfólio">
+    <div class="cards">
+      <article class="card">
+        <h3>HII ↗</h3>
+        <p>Orquestração multi-IA para conectar modelos, agentes e ferramentas em fluxos de trabalho.</p>
+        <a href="https://github.com/rafaelvpolan/hii" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub ↗</a>
+      </article>
+      <article class="card">
+        <h3>BYX ↗</h3>
+        <p>Um ecossistema em evolução para criar experiências digitais consistentes.</p>
+        <a href="https://byx.dev" target="_blank" rel="noopener noreferrer">Conhecer BYX ↗</a>
+      </article>
+      <article class="card">
+        <h3>QRokê ✳</h3>
+        <p>Uma ideia que aproxima música, tecnologia e diversão. Aponte e cante.</p>
+        <a href="https://qroke.com.br/" target="_blank" rel="noopener noreferrer">Abrir QRokê ↗</a>
+      </article>
+      <article class="card">
+        <h3>Kasugai</h3>
+        <p>Seu corvo mensageiro.</p>
+        <a href="https://kasugai.nwx.ag/" target="_blank" rel="noopener noreferrer">Abrir Kasugai ↗</a>
+      </article>
+      <article class="card">
+        <h3>hicode</h3>
+        <a href="https://hicode.nwx.ag/" target="_blank" rel="noopener noreferrer">Acessar painel hicode ↗</a>
+      </article>
     </div>
-
-    </section>
-  </section>
-</div>
-
-<script type="module" src="script.js"></script>
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>
-  AOS.init();
-</script>
+  </template>
 </body>
 </html>

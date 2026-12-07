@@ -1,0 +1,134 @@
+@font-face {
+  font-family: 'Type Light Sans';
+  src: url('fontes-v21/type-light-sans.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('fontes-v21/source-sans-3.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+[data-amostra] {
+  --display-family: system-ui, sans-serif;
+  --name-weight: 400;
+  --name-tracking: normal;
+  --heading-tracking: normal;
+  --heading-weight: 400;
+  --em-weight: 400;
+}
+[data-fonte="type-light-sans"] {
+  --display-family: 'Type Light Sans', sans-serif;
+  --heading-fit: 8.5cqi;
+}
+
+/* Each fixed specimen keeps the original outlines, shaping and baseline. */
+[data-fonte="g-ganti-tahun"] {
+  --heading-fit: 9.41cqi;
+  --ink-height: 0.7773em;
+  --baseline-offset: -0.0107em;
+  --rafael-art: url('fontes-v21/g-ganti-tahun-rafael.svg');
+  --rafael-advance: 3.1992em;
+  --polan-art: url('fontes-v21/g-ganti-tahun-polan.svg');
+  --polan-advance: 2.8145em;
+  --lead-art: url('fontes-v21/g-ganti-tahun-lead.svg');
+  --lead-advance: 9.9795em;
+  --emphasis-art: url('fontes-v21/g-ganti-tahun-emphasis.svg');
+  --emphasis-advance: 10.1982em;
+}
+[data-fonte="glitch-3"] {
+  --heading-fit: 10.12cqi;
+  --ink-height: 0.8710em;
+  --baseline-offset: -0.1600em;
+  --rafael-art: url('fontes-v21/glitch-3-rafael.svg');
+  --rafael-advance: 3.1120em;
+  --polan-art: url('fontes-v21/glitch-3-polan.svg');
+  --polan-advance: 2.5900em;
+  --lead-art: url('fontes-v21/glitch-3-lead.svg');
+  --lead-advance: 9.4310em;
+  --emphasis-art: url('fontes-v21/glitch-3-emphasis.svg');
+  --emphasis-advance: 9.4850em;
+}
+[data-fonte="stereohead"] {
+  --heading-fit: 10.74cqi;
+  --ink-height: 0.8960em;
+  --baseline-offset: -0.1940em;
+  --rafael-art: url('fontes-v21/stereohead-rafael.svg');
+  --rafael-advance: 2.6690em;
+  --polan-art: url('fontes-v21/stereohead-polan.svg');
+  --polan-advance: 2.3580em;
+  --lead-art: url('fontes-v21/stereohead-lead.svg');
+  --lead-advance: 8.8760em;
+  --emphasis-art: url('fontes-v21/stereohead-emphasis.svg');
+  --emphasis-advance: 8.9360em;
+}
+[data-fonte="valve"] {
+  --heading-fit: 8.79cqi;
+  --ink-height: 1.0000em;
+  --baseline-offset: -0.2200em;
+  --rafael-art: url('fontes-v21/valve-rafael.svg');
+  --rafael-advance: 3.4140em;
+  --polan-art: url('fontes-v21/valve-polan.svg');
+  --polan-advance: 3.0070em;
+  --lead-art: url('fontes-v21/valve-lead.svg');
+  --lead-advance: 10.9250em;
+  --emphasis-art: url('fontes-v21/valve-emphasis.svg');
+  --emphasis-advance: 10.7570em;
+}
+html[data-fonte="valve"] {
+  --em-style: italic;
+  --emphasis-art: url('fontes-v21/valve-italic-emphasis.svg');
+  --emphasis-advance: 10.195em;
+}
+
+[data-amostra] :is(.type-heading, .bio h2) {
+  font-size: min(3rem, var(--heading-fit));
+  line-height: 1.24;
+}
+[data-amostra] :is(.type-heading, .bio h2) em {
+  display: block;
+  color: var(--accent);
+}
+[data-fonte="valve"] .bio h2 { color: #e2d5ff; }
+[data-fonte="valve"] .bio h2 em { color: #ceacff; }
+[data-fonte="valve"] :is(.bio-copy, .panel-content) {
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+}
+[data-fonte="valve"] .bio-copy {
+  max-width: 60ch;
+  font-size: 1.125rem;
+}
+[data-fonte="valve"] .bio-copy p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+[data-amostra="arte"] [data-word="rafael"] { --ink: var(--rafael-art); --advance: var(--rafael-advance); }
+[data-amostra="arte"] [data-word="polan"] { --ink: var(--polan-art); --advance: var(--polan-advance); }
+[data-amostra="arte"] .type-lead { --ink: var(--lead-art); --advance: var(--lead-advance); }
+[data-amostra="arte"] .type-emphasis { --ink: var(--emphasis-art); --advance: var(--emphasis-advance); }
+
+@supports (mask-image: url('')) {
+  [data-amostra="arte"] :is([data-word="rafael"], [data-word="polan"], .type-lead, .type-emphasis) {
+    display: inline-block;
+    width: var(--advance);
+    height: var(--ink-height);
+    vertical-align: var(--baseline-offset);
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: currentColor;
+    mask: var(--ink) center / contain no-repeat;
+  }
+}
+@media (forced-colors: active) {
+  [data-amostra="arte"] :is([data-word="rafael"], [data-word="polan"], .type-lead, .type-emphasis) {
+    display: inline;
+    vertical-align: baseline;
+    white-space: normal;
+    background: none;
+    mask: none;
+  }
+}
