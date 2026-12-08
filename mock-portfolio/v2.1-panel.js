@@ -4,14 +4,10 @@
   const scroller = dialog.querySelector('.panel-scroll');
   const heading = dialog.querySelector('#panel-title');
   const content = dialog.querySelector('.panel-content');
-  const titleWidths = {
-    contact: 4983, node: 4030, react: 3148, php: 2146, vue: 3317,
-    codex: 3326, docker: 3915, kimi: 2311, javascript: 5891,
-    typescript: 6066, postgresql: 6424, claude: 3567, gemini: 3619,
-    objective: 4572, experience: 6422, portfolio: 4848
-  };
   let opener;
   let returnScroll;
+  let swipeStart;
+  let swipeActive = false;
 
   function openPanel(button, template) {
     const firstOpen = !dialog.open;
@@ -27,14 +23,6 @@
     }
     dialog.dataset.currentPanel = template.id;
     heading.textContent = template.dataset.title || button.dataset.title || button.getAttribute('aria-label') || button.textContent.trim();
-    if (document.documentElement.dataset.fonte === 'valve' && titleWidths[template.id]) {
-      const title = document.createElement('span');
-      title.className = 'panel-title-art';
-      title.textContent = heading.textContent;
-      title.style.setProperty('--title-art', `url("fontes-v21/valve-panel-${template.id}.svg")`);
-      title.style.setProperty('--title-ratio', titleWidths[template.id] / 1000);
-      heading.replaceChildren(title);
-    }
     content.replaceChildren(template.content.cloneNode(true));
 
     if (firstOpen) dialog.showModal();
@@ -67,6 +55,34 @@
   });
 
   dialog.querySelector('.close').addEventListener('click', closePanel);
+  dialog.addEventListener('touchstart', event => {
+    const touch = event.touches[0];
+    swipeStart = event.touches.length === 1 && touch.clientX <= 40
+      ? { x: touch.clientX, y: touch.clientY }
+      : undefined;
+    swipeActive = false;
+  }, { passive: true });
+  dialog.addEventListener('touchmove', event => {
+    if (!swipeStart || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - swipeStart.x;
+    const dy = touch.clientY - swipeStart.y;
+    if (dx > 12 && dx > Math.abs(dy) * 1.5) {
+      swipeActive = true;
+      if (event.cancelable) event.preventDefault();
+    }
+  }, { passive: false });
+  dialog.addEventListener('touchend', event => {
+    if (swipeStart && swipeActive && event.changedTouches[0].clientX - swipeStart.x > 80) {
+      closePanel();
+    }
+    swipeStart = undefined;
+    swipeActive = false;
+  }, { passive: true });
+  dialog.addEventListener('touchcancel', () => {
+    swipeStart = undefined;
+    swipeActive = false;
+  }, { passive: true });
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
     closePanel();

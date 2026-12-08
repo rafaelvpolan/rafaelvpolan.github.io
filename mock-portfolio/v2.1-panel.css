@@ -90,29 +90,13 @@ body:has(.overlay[open]) { overflow: hidden; }
   max-width: 100%;
   margin: 0;
   color: #faf9ff;
-  font: 700 clamp(2.65rem, 7.4vw, 7rem)/1.04 'Space Grotesk', system-ui, sans-serif;
+  font: 700 clamp(2.65rem, 7.4vw, 7rem)/1.04 'DM Sans', system-ui, sans-serif;
   letter-spacing: -.07em;
   overflow-wrap: anywhere;
 }
 
 /* The heading receives focus for screen readers when each view opens. */
 .panel h2:focus { outline: 0; }
-
-@supports (mask-image: url("")) {
-  .panel-title-art {
-    display: block;
-    width: min(calc(var(--title-ratio) * 1em), calc(100vw - 2 * var(--panel-gutter)));
-    aspect-ratio: var(--title-ratio);
-    overflow: hidden;
-    white-space: nowrap;
-    color: transparent;
-    background: #faf9ff;
-    mask: var(--title-art) left center / contain no-repeat;
-  }
-}
-@media (forced-colors: active) {
-  .panel-title-art { width: auto; aspect-ratio: auto; color: CanvasText; background: none; mask: none; }
-}
 
 .panel h2::after {
   content: '';
@@ -133,12 +117,12 @@ body:has(.overlay[open]) { overflow: hidden; }
 .panel-content > .objective { max-width: 27ch; color: #fcfaff; font-size: clamp(1.6rem, 3.9vw, 3.3rem); line-height: 1.15; letter-spacing: -.04em; }
 .panel-content .cards { display: grid; column-gap: clamp(24px, 4vw, 64px); }
 .panel-content .card { padding: clamp(18px, 2.5vh, 32px) 0; border: 0; border-top: 1px solid var(--panel-line); }
-.panel-content .card h3 { margin: 0 0 .5em; font: 600 clamp(1.35rem, 2.4vw, 2rem)/1.14 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.035em; }
+.panel-content .card h3 { margin: 0 0 .5em; font: 600 clamp(1.35rem, 2.4vw, 2rem)/1.14 'DM Sans', system-ui, sans-serif; letter-spacing: -.035em; }
 .panel-content .card .date, .channel-name, .secondary-channels a > span {
   display: block;
   margin: 0 0 .7rem;
   color: var(--panel-accent);
-  font: 600 .78rem/1.5 ui-monospace, monospace;
+  font: 600 .78rem/1.5 'DM Sans', system-ui, sans-serif;
   letter-spacing: .07em;
   text-transform: uppercase;
 }
@@ -160,7 +144,7 @@ body:has(.overlay[open]) { overflow: hidden; }
 }
 
 .whatsapp-channel .channel-name { margin: 0; color: #344624; }
-.whatsapp-channel strong { font: 700 clamp(1.85rem, 3.8vw, 3.5rem)/1.08 'Space Grotesk', system-ui, sans-serif; letter-spacing: -.055em; }
+.whatsapp-channel strong { font: 700 clamp(1.85rem, 3.8vw, 3.5rem)/1.08 'DM Sans', system-ui, sans-serif; letter-spacing: -.055em; }
 .whatsapp-channel .channel-number { margin-top: clamp(8px, 2vh, 20px); }
 .whatsapp-channel .channel-arrow { position: absolute; right: 6%; top: 8%; font-size: clamp(1.6rem, 3vw, 3rem); line-height: 1; }
 .whatsapp-channel:hover, .whatsapp-channel:focus-visible { background: #ddffb4; transform: translateY(-3px); }

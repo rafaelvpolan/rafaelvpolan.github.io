@@ -14,7 +14,7 @@
   --violet: #9684dc;
   --lavender: #c9c0ec;
   --signal: var(--accent);
-  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --mono: 'DM Sans', system-ui, sans-serif;
   font-family: 'DM Sans', system-ui, sans-serif;
   background: var(--background);
   color: var(--text);
@@ -78,7 +78,7 @@ body:has(.overlay[open]) .top-inner { visibility: hidden; }
 }
 .identity h1, .bio h2 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -.065em;
@@ -223,7 +223,7 @@ body:has(.overlay[open]) .halo { --fill-light: color-mix(in srgb, var(--indigo) 
   min-height: 56px;
   padding: 0 clamp(12px, 1.4vw, 22px);
   gap: .72em;
-  font: 600 clamp(.9rem, 1.35vw, 1.13rem)/1.2 'Space Grotesk', sans-serif;
+  font: 600 clamp(.9rem, 1.35vw, 1.13rem)/1.2 'DM Sans', system-ui, sans-serif;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 .stage-menu svg { width: 20px; height: 20px; fill: none; stroke: var(--signal); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
@@ -346,8 +346,8 @@ body:has(.overlay[open]) .halo { --fill-light: color-mix(in srgb, var(--indigo) 
   scroll-margin-top: clamp(8rem, 24vh, 14rem);
 }
 .bio-title { container-type: inline-size; }
-.bio h2 { font-size: clamp(2rem, 3.5vw, 3.5rem); }
-.bio h2 em { color: var(--lavender); font-weight: 400; }
+.bio h2 { font-size: clamp(2rem, 3.5vw, 3.5rem); color: #e2d5ff; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+.bio h2 em { display: block; color: #ceacff; font-weight: 700; }
 .bio p { margin: 0 0 1em; line-height: 1.65; color: var(--muted); }
 .bio p:first-child { color: #e8e5f0; font-size: 1.06rem; }
 
