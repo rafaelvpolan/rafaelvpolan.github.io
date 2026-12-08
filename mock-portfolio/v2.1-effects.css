@@ -34,6 +34,7 @@
   stroke-dasharray: 4 96;
   animation: signal-pulse 4.8s linear infinite;
   animation-delay: var(--delay);
+  animation-play-state: running;
 }
 
 .connections .link-node {
@@ -85,6 +86,7 @@
 .connections .menu-link.is-active { color: var(--signal); }
 .connections .menu-link.is-active .link-track { opacity: .85; }
 .connections:not(.motion-running) .link-pulse { animation-play-state: paused; }
+.connections.motion-running .link-pulse { animation-play-state: running; }
 .connections .tech-link .link-track { opacity: .56; }
 .connections .tech-link .link-pulse {
   stroke-width: 2.1;
@@ -111,4 +113,40 @@
 @media (prefers-reduced-motion: reduce) {
   .travel-badge { display: none; }
   .technologies button.in-flight { opacity: 1; }
+}
+
+/* Intro animation uses opacity and transforms so mobile GPUs can composite it. */
+html:not(.intro-ready) .top-inner,
+html:not(.intro-ready) .portrait,
+html:not(.intro-ready) .stage-menu,
+html:not(.intro-ready) .bio-title,
+html:not(.intro-ready) .bio-copy {
+  opacity: 0;
+}
+html.intro-ready .top-inner,
+html.intro-ready .portrait,
+html.intro-ready .stage-menu,
+html.intro-ready .bio-title,
+html.intro-ready .bio-copy {
+  animation: intro-rise .68s cubic-bezier(.2,.72,.25,1) both;
+}
+html.intro-ready .portrait { animation-delay: .08s; }
+html.intro-ready .stage-menu { animation-delay: .18s; }
+html.intro-ready .bio-title { animation-delay: .24s; }
+html.intro-ready .bio-copy { animation-delay: .34s; }
+@keyframes intro-rise {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.intro-ready) .top-inner,
+  html:not(.intro-ready) .portrait,
+  html:not(.intro-ready) .stage-menu,
+  html:not(.intro-ready) .bio-title,
+  html:not(.intro-ready) .bio-copy { opacity: 1; }
+  html.intro-ready .top-inner,
+  html.intro-ready .portrait,
+  html.intro-ready .stage-menu,
+  html.intro-ready .bio-title,
+  html.intro-ready .bio-copy { animation: none; }
 }

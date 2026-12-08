@@ -1,4 +1,20 @@
 (() => {
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function revealIntro() {
+    root.classList.add('intro-ready');
+  }
+  if (reduced.matches) {
+    revealIntro();
+  } else if (document.readyState === 'complete') {
+    requestAnimationFrame(() => requestAnimationFrame(revealIntro));
+  } else {
+    window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(revealIntro)), { once: true });
+    window.setTimeout(revealIntro, 1800);
+  }
+})();
+
+(() => {
   const stage = document.querySelector('.stage');
   const photo = stage.querySelector('.portrait-photo');
   const svg = stage.querySelector('.connections');
@@ -262,6 +278,10 @@
   }
 
   function tick(time) {
+    if (!motionAllowed()) {
+      animationFrame = undefined;
+      return;
+    }
     if (time - lastDraw >= 32) {
       const holding = orbitTouched || badges.some(link => link.holdTime != null);
       if (!holding) {
@@ -328,8 +348,12 @@
 
   function refresh() {
     cancelAnimationFrame(animationFrame);
+    animationFrame = undefined;
     svg.classList.toggle('motion-running', motionAllowed());
-    if (!onScreen || document.hidden || !photo.naturalWidth) return;
+    if (!onScreen || document.hidden || !photo.naturalWidth) {
+      badges.forEach(settle);
+      return;
+    }
     measure();
     sizeBadges(performance.now());
     positionBadges();
@@ -345,9 +369,9 @@
   }
 
   const observer = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
+    onScreen = entry.isIntersecting && entry.intersectionRatio >= .05;
     refresh();
-  });
+  }, { threshold: [0, .05] });
   observer.observe(stage);
   const resize = new ResizeObserver(() => {
     badges.forEach(settle);
@@ -389,12 +413,18 @@
   const release = () => { orbitTouched = false; };
   window.addEventListener('pointerup', release);
   window.addEventListener('pointercancel', release);
-  window.addEventListener('blur', release);
+  window.addEventListener('blur', () => { release(); refresh(); });
   stage.addEventListener('focusin', highlight);
   stage.addEventListener('focusout', () => requestAnimationFrame(highlight));
   stage.addEventListener('pointerover', highlight);
   stage.addEventListener('pointerout', highlight);
   document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('pagehide', () => {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = undefined;
+    badges.forEach(settle);
+  });
   reduced.addEventListener('change', () => {
     if (reduced.matches) badges.forEach(settle);
     refresh();
