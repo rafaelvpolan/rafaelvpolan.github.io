@@ -369,6 +369,22 @@ body:has(.overlay[open]) .halo { --fill-light: color-mix(in srgb, var(--indigo) 
   .top-actions { display: none; }
   .identity { text-align: center; }
 }
+
+@media (max-width: 540px), (pointer: coarse) and (orientation: landscape) and (max-height: 480px) and (max-width: 960px) {
+  .marquee-track {
+    -webkit-animation: marquee-mobile 26s linear infinite;
+    animation: marquee-mobile 26s linear infinite;
+    will-change: transform;
+  }
+}
+@-webkit-keyframes marquee-mobile {
+  from { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+  to { -webkit-transform: translate3d(-50%, 0, 0); transform: translate3d(-50%, 0, 0); }
+}
+@keyframes marquee-mobile {
+  from { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+  to { -webkit-transform: translate3d(-50%, 0, 0); transform: translate3d(-50%, 0, 0); }
+}
 @media (max-width: 540px) {
   .top-inner { padding: 10px 14px; }
   .identity h1 { font-size: clamp(2rem, 9vw, 2.65rem); }
