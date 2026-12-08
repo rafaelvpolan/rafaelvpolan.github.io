@@ -134,8 +134,8 @@
     const radiusY = (bottom - top) / 2;
     // In very short viewports a full lap would carry a tile across the face.
     // Keep the four quadrants and give each tile its own smaller ellipse there.
-    const compact = (!menuBelow && top + halfBadge > templeY - .04 * photoHeight) ||
-      radiusX < halfBadge + width * .2 || radiusY < halfBadge * 1.85;
+    const compact = !menuBelow && (top + halfBadge > templeY - .04 * photoHeight ||
+      radiusX < halfBadge + width * .2 || radiusY < halfBadge * 1.85);
     orbit = {
       middle, templeY, top, bottom, left, right, radiusX, radiusY, compact, menuBelow,
       headRadiusX: width * .17 + clearance,
@@ -286,7 +286,7 @@
     if (time - lastDraw >= 32) {
       const holding = orbitTouched || badges.some(link => link.holdTime != null);
       if (!holding) {
-        const elapsed = Math.min(time - lastDraw, 80);
+        const elapsed = time - lastDraw;
         angle = (angle + elapsed * Math.PI * 2 / (orbit.compact ? 9200 : 28000)) % (Math.PI * 2);
         sizeBadges(time);
         positionBadges();
@@ -362,6 +362,7 @@
     positionBadges();
     draw(performance.now());
     if (motionAllowed()) {
+      lastDraw = performance.now();
       if (!introduced) {
         introduced = true;
         // One disc anchors the stage; the remaining three arrive separately.
