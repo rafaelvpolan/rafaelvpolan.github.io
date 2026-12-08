@@ -20,6 +20,7 @@
   const svg = stage.querySelector('.connections');
   const dialog = document.querySelector('dialog');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hoverCapable = matchMedia('(hover: hover)');
   let onScreen = false;
   let animationFrame;
   let lastDraw = 0;
@@ -133,7 +134,7 @@
     const radiusY = (bottom - top) / 2;
     // In very short viewports a full lap would carry a tile across the face.
     // Keep the four quadrants and give each tile its own smaller ellipse there.
-    const compact = top + halfBadge > templeY - .04 * photoHeight ||
+    const compact = (!menuBelow && top + halfBadge > templeY - .04 * photoHeight) ||
       radiusX < halfBadge + width * .2 || radiusY < halfBadge * 1.85;
     orbit = {
       middle, templeY, top, bottom, left, right, radiusX, radiusY, compact, menuBelow,
@@ -302,7 +303,9 @@
   }
 
   function animateBadge(link, arriving, delay = 0) {
-    if (!link.width || link.button.matches(':focus-visible, :hover')) return;
+    if (!link.width || link.button.matches(':focus-visible') ||
+        (hoverCapable.matches && link.button.matches(':hover')) ||
+        !CSS.supports('offset-path', 'path("M 0 0 L 1 1")')) return;
     const copy = document.createElement('span');
     copy.className = 'travel-badge';
     copy.setAttribute('aria-hidden', 'true');
@@ -394,8 +397,8 @@
 
   function highlight() {
     for (const link of links) {
-      const active = (link.tech && link.button === document.activeElement) ||
-        link.button.matches(':focus-visible, :hover') ||
+      const active = link.button.matches(':focus-visible') ||
+        (hoverCapable.matches && link.button.matches(':hover')) ||
         (dialog.open && dialog.dataset.currentPanel === link.button.dataset.panel);
       link.group.classList.toggle('is-active', active);
       if (active) {

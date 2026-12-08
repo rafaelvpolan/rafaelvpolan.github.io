@@ -128,15 +128,15 @@ html.intro-ready .portrait,
 html.intro-ready .stage-menu,
 html.intro-ready .bio-title,
 html.intro-ready .bio-copy {
-  animation: intro-rise .68s cubic-bezier(.2,.72,.25,1) both;
+  animation: intro-rise .68s cubic-bezier(.2,.72,.25,1) backwards;
 }
 html.intro-ready .portrait { animation-delay: .08s; }
 html.intro-ready .stage-menu { animation-delay: .18s; }
 html.intro-ready .bio-title { animation-delay: .24s; }
 html.intro-ready .bio-copy { animation-delay: .34s; }
 @keyframes intro-rise {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:not(.intro-ready) .top-inner,

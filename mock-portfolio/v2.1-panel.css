@@ -98,6 +98,22 @@ body:has(.overlay[open]) { overflow: hidden; }
 /* The heading receives focus for screen readers when each view opens. */
 .panel h2:focus { outline: 0; }
 
+@supports (mask-image: url("")) {
+  .panel-title-art {
+    display: block;
+    width: min(calc(var(--title-ratio) * 1em), calc(100vw - 2 * var(--panel-gutter)));
+    aspect-ratio: var(--title-ratio);
+    overflow: hidden;
+    white-space: nowrap;
+    color: transparent;
+    background: #faf9ff;
+    mask: var(--title-art) left center / contain no-repeat;
+  }
+}
+@media (forced-colors: active) {
+  .panel-title-art { width: auto; aspect-ratio: auto; color: CanvasText; background: none; mask: none; }
+}
+
 .panel h2::after {
   content: '';
   display: block;

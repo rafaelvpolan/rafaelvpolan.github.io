@@ -42,7 +42,7 @@
   function schedule() {
     clearTimeout(delay);
     if (!pageVisible || document.hidden || dialog.open ||
-        badges.contains(document.activeElement) || badges.contains(hovered)) return;
+        badges.querySelector(':focus-visible') || badges.contains(hovered)) return;
     delay = setTimeout(advanceBadge, 1500 + Math.random() * 1250);
   }
 
